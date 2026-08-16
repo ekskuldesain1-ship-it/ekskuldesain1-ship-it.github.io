@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Portfolio — Graphic Designer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --blue: #075286;
+      --blue-dark: #043b62;
+      --cream: #f4ead6;
+      --black: #171717;
+      --red: #d83b2f;
+      --shadow: 0 5px 0 rgba(0, 0, 0, 0.55);
+
+      --display: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--blue);
+      color: var(--cream);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    /* ========================================
+       NOISE
+    ======================================== */
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.08;
+      background-images:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+    }
+
+    /* ========================================
+       SIDE TYPOGRAPHY
+    ======================================== */
+
+    .side-text {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 20vw;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .side-text.left {
+      left: 0;
+      justify-content: flex-start;
+    }
+
+    .side-text.right {
+      right: 0;
+      justify-content: flex-end;
+    }
+
+    .side-text .word {
+      position: absolute;
+      font-family: var(--display);
+      font-size: clamp(100px, 15vw, 250px);
+      font-weight: 900;
+      line-height: 0.75;
+      letter-spacing: -0.08em;
+      white-space: nowrap;
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      opacity: 0.98;
+    }
+
+    .side-text.left .word {
+      color: var(--cream);
+      transform: rotate(180deg) translateY(var(--parallax, 0px));
+      left: -65px;
+    }
+
+    .side-text.right .word {
+      color: var(--black);
+      right: -65px;
+      transform: translateY(var(--parallax, 0px));
+    }
+
+    .word-1 {
+      top: -40px;
+    }
+
+    .word-2 {
+      top: 35%;
+    }
+
+    .word-3 {
+      top: 72%;
+    }
+
+    /* ========================================
+       MAIN
+    ======================================== */
+
+    main {
+      position: relative;
+      z-index: 5;
+      width: min(610px, 68vw);
+      margin: 0 auto;
+      padding: 35px 0;
+    }
+
+    /* ========================================
+       HERO
+    ======================================== */
+
+    .hero {
+      min-height: 370px;
+      background: var(--cream);
+      color: var(--blue);
+      border: 2px solid var(--black);
+      box-shadow: var(--shadow);
+      padding: 25px 28px;
+      position: relative;
+      overflow: hidden;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      opacity: 0;
+      transform: translateY(40px);
+      animation: reveal 1s 0.1s forwards;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 25px solid var(--blue);
+      border-radius: 50%;
+      right: -70px;
+      bottom: -100px;
+      opacity: 0.9;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(58px, 8vw, 91px);
+      line-height: 0.77;
+      letter-spacing: -0.075em;
+      text-transform: uppercase;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-title .dark {
+      color: var(--black);
+      margin-left: 27%;
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 7px;
+      line-height: 1.3;
+      color: var(--black);
+    }
+
+    .hero-bottom strong {
+      display: block;
+      color: var(--blue);
+      font-size: 9px;
+    }
+
+    /* ========================================
+       SECTIONS
+    ======================================== */
+
+    .section {
+      background: var(--cream);
+      color: var(--black);
+      border: 2px solid var(--black);
+      box-shadow: var(--shadow);
+      margin-top: 12px;
+      padding: 15px;
+      opacity: 0;
+      transform: translateY(45px);
+      transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(0,0,0,.35);
+      padding-bottom: 7px;
+    }
+
+    .section-header h2 {
+      font-family: var(--display);
+      font-size: 17px;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .section-header span {
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    /* ========================================
+       PROJECT GRID
+    ======================================== */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .project {
+      position: relative;
+      aspect-ratio: 0.78;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--blue);
+      transition: transform 0.35s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-7px) rotate(-1deg);
+      z-index: 3;
+    }
+
+    .project::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        transparent 45%,
+        rgba(0,0,0,.7)
+      );
+    }
+
+    .project-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.6s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .project:hover .project-bg {
+      transform: scale(1.1);
+    }
+
+    /* Project artwork */
+
+    .art-1 {
+      background:
+        radial-gradient(circle at 30% 35%, #f6cf50 0 12%, transparent 13%),
+        linear-gradient(140deg, #db392c, #74201c);
+    }
+
+    .art-2 {
+      background:
+        radial-gradient(circle at 70% 35%, #f7df65 0 10%, transparent 11%),
+        linear-gradient(135deg, #143a7a, #1f83a7);
+    }
+
+    .art-3 {
+      background:
+        radial-gradient(circle at 45% 35%, #ec5b38 0 13%, transparent 14%),
+        linear-gradient(145deg, #7138a5, #f07842);
+    }
+
+    .art-4 {
+      background:
+        radial-gradient(circle at 70% 30%, #f3c346 0 15%, transparent 16%),
+        linear-gradient(135deg, #d86e30, #923d28);
+    }
+
+    .art-5 {
+      background:
+        linear-gradient(135deg, #e8b734 0 30%, #252525 30% 65%, #ce352c 65%);
+    }
+
+    .art-6 {
+      background:
+        radial-gradient(circle at 30% 40%, #4ba4d1 0 18%, transparent 19%),
+        linear-gradient(135deg, #222, #0d527d);
+    }
+
+    .art-7 {
+      background:
+        radial-gradient(circle at 60% 35%, #e73d2f 0 17%, transparent 18%),
+        linear-gradient(145deg, #f0d2ad, #9c2822);
+    }
+
+    .art-8 {
+      background:
+        radial-gradient(circle at 45% 35%, #ee74a9 0 17%, transparent 18%),
+        linear-gradient(135deg, #542582, #c52f62);
+    }
+
+    .project-label {
+      position: absolute;
+      left: 7px;
+      right: 7px;
+      bottom: 7px;
+      color: white;
+      z-index: 2;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    .project-number {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 2;
+      color: white;
+      font-size: 7px;
+      font-weight: 700;
+      background: rgba(0,0,0,.35);
+      padding: 3px 4px;
+    }
+
+    /* ========================================
+       FREELANCE
+    ======================================== */
+
+    .freelance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .freelance-card {
+      min-height: 110px;
+      padding: 8px;
+      border: 1px solid rgba(0,0,0,.3);
+      position: relative;
+      overflow: hidden;
+      transition: all .35s ease;
+    }
+
+    .freelance-card:hover {
+      background: var(--blue);
+      color: var(--cream);
+      transform: translateY(-4px);
+    }
+
+    .freelance-card h3 {
+      font-family: var(--display);
+      font-size: 14px;
+      line-height: .85;
+      text-transform: uppercase;
+    }
+
+    .freelance-card p {
+      position: absolute;
+      bottom: 7px;
+      left: 8px;
+      right: 8px;
+      font-size: 7px;
+      line-height: 1.2;
+    }
+
+    .freelance-card .shape {
+      position: absolute;
+      right: -18px;
+      top: 25px;
+      width: 55px;
+      height: 55px;
+      background: var(--red);
+      border-radius: 50%;
+    }
+
+    .freelance-card:nth-child(2) .shape {
+      border-radius: 0;
+      background: var(--blue);
+      transform: rotate(45deg);
+    }
+
+    .freelance-card:nth-child(3) .shape {
+      background: var(--black);
+      border-radius: 5px;
+    }
+
+    .freelance-card:nth-child(4) .shape {
+      background: #d8b83d;
+      border-radius: 8px;
+    }
+
+    /* ========================================
+       EDITORIAL SECTION
+    ======================================== */
+
+    .editorial {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 15px;
+    }
+
+    .editorial-main {
+      border: 1px solid rgba(0,0,0,.3);
+      min-height: 190px;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(
+          135deg,
+          #e5cfc1,
+          #f5ead7
+        );
+    }
+
+    .editorial-main::before {
+      content: "CREATIVE";
+      position: absolute;
+      font-family: var(--display);
+      font-size: 57px;
+      line-height: .8;
+      font-weight: 900;
+      color: var(--blue);
+      transform: rotate(-10deg);
+      top: 35px;
+      left: -12px;
+    }
+
+    .editorial-main::after {
+      content: "2024";
+      position: absolute;
+      font-family: var(--display);
+      font-size: 80px;
+      font-weight: 900;
+      color: var(--red);
+      right: -7px;
+      bottom: -10px;
+    }
+
+    .editorial-side {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .mini-card {
+      border: 1px solid rgba(0,0,0,.3);
+      min-height: 90px;
+      padding: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-card:nth-child(1) {
+      background: #d9a841;
+    }
+
+    .mini-card:nth-child(2) {
+      background: #e8d7c7;
+    }
+
+    .mini-card:nth-child(3) {
+      background: #1e5c80;
+      color: white;
+    }
+
+    .mini-card:nth-child(4) {
+      background: #d94b38;
+      color: white;
+    }
+
+    .mini-card strong {
+      font-family: var(--display);
+      font-size: 14px;
+      line-height: .85;
+      display: block;
+      text-transform: uppercase;
+    }
+
+    .mini-card small {
+      position: absolute;
+      bottom: 6px;
+      font-size: 6px;
+    }
+
+    /* ========================================
+       THANK YOU
+    ======================================== */
+
+    .thank-you {
+      min-height: 215px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .thank-you h2 {
+      color: var(--blue);
+      font-family: var(--display);
+      font-size: clamp(50px, 7vw, 78px);
+      line-height: .78;
+      letter-spacing: -.07em;
+      text-transform: uppercase;
+      max-width: 300px;
+    }
+
+    .thank-you::after {
+      content: "03";
+      position: absolute;
+      right: 20px;
+      bottom: 30px;
+      font-family: var(--display);
+      font-size: 90px;
+      font-weight: 900;
+      color: rgba(0,0,0,.07);
+    }
+
+    .contact {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      border-top: 1px solid rgba(0,0,0,.35);
+      padding-top: 9px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .contact a {
+      color: inherit;
+      text-decoration: none;
+      transition: color .25s;
+    }
+
+    .contact a:hover {
+      color: var(--blue);
+    }
+
+    /* ========================================
+       CURSOR
+    ======================================== */
+
+    .cursor {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--cream);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+      transition:
+        width .2s,
+        height .2s,
+        background .2s;
+    }
+
+    .cursor.active {
+      width: 45px;
+      height: 45px;
+      background: var(--cream);
+    }
+
+    /* ========================================
+       LOADER
+    ======================================== */
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        opacity .8s ease,
+        visibility .8s ease;
+    }
+
+    .loader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-text {
+      font-family: var(--display);
+      color: var(--cream);
+      font-size: clamp(55px, 10vw, 120px);
+      line-height: .8;
+      text-transform: uppercase;
+      animation: loaderPulse 1.2s infinite alternate;
+    }
+
+    /* ========================================
+       ANIMATIONS
+    ======================================== */
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes loaderPulse {
+      from {
+        transform: scale(.95);
+        opacity: .5;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* ========================================
+       MOBILE
+    ======================================== */
+
+    @media (max-width: 800px) {
+      .side-text {
+        width: 10vw;
+        opacity: .6;
+      }
+
+      .side-text .word {
+        font-size: 90px;
+      }
+
+      .side-text.left .word {
+        left: -45px;
+      }
+
+      .side-text.right .word {
+        right: -45px;
+      }
+
+      main {
+        width: min(620px, 76vw);
+      }
+    }
+
+    @media (max-width: 560px) {
+      main {
+        width: calc(100% - 60px);
+        padding: 18px 0;
+      }
+
+      .side-text {
+        width: 30px;
+      }
+
+      .side-text .word {
+        font-size: 65px;
+      }
+
+      .side-text.left .word {
+        left: -33px;
+      }
+
+      .side-text.right .word {
+        right: -33px;
+      }
+
+      .hero {
+        min-height: 290px;
+        padding: 18px;
+      }
+
+      .hero-title {
+        font-size: 53px;
+      }
+
+      .hero-title .dark {
+        margin-left: 20%;
+      }
+
+      .project-grid,
+      .freelance-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .editorial {
+        grid-template-columns: 1fr;
+      }
+
+      .editorial-main {
+        min-height: 150px;
+      }
+
+      .contact {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .cursor {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div class="loader">
+    <div class="loader-text">PORT<br>FOLIO</div>
+  </div>
+
+  <!-- LEFT GIANT TYPOGRAPHY -->
+  <aside class="side-text left">
+    <div class="word word-1">PORTFOLIO</div>
+    <div class="word word-2">DESIGN</div>
+    <div class="word word-3">CREATE</div>
+  </aside>
+
+  <!-- RIGHT GIANT TYPOGRAPHY -->
+  <aside class="side-text right">
+    <div class="word word-1">PORTFOLIO</div>
+    <div class="word word-2">DESIGN</div>
+    <div class="word word-3">CREATE</div>
+  </aside>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor"></div>
+
+  <main>
+
+    <!-- ========================================
+         HERO
+    ======================================== -->
+
+    <section class="hero">
+      <div class="hero-top">
+        <span>cv jaya farm</span>
+        <span>oyy/ 2026</span>
+      </div>
+
+      <div class="hero-title">
+        <span>kamil</span>
+        <span>pro ff</span>
+        <span class="dark">kamto
+
+      
+        </span>
+        <span class="dark">ud.manfaat</span>
+      </div>
+
+      <div class="hero-bottom">
+        <div>
+          <strong>KAMIL<br>PRO SPD</strong>
+          Tulungagung, jawa Timur, Indonesia
+        </div>
+
+        <div>
+          kamto blantek sapi<br>
+          
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========================================
+         PERSONAL WORK
+    ======================================== -->
+
+    <section class="section reveal">
+
+      <div class="section-header">
+        <h2>Personal Work</h2>
+        <span>2026 / 01</span>
+      </div>
+
+      <div class="project-grid">
+
+        <article class="project">
+          <div class="project-bg art-1"></div>
+          <span class="project-number">01</span>
+          <div class="project-label">
+            Visual<br>Identity
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-bg art-2"></div>
+          <span class="project-number">02</span>
+          <div class="project-label">
+            Sports<br>Design
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-bg art-3"></div>
+          <span class="project-number">03</span>
+          <div class="project-label">
+            Poster<br>Series
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-bg art-4"></div>
+          <span class="project-number">04</span>
+          <div class="project-label">
+            Editorial<br>Art
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-bg art-5"></div>
+          <span class="project-number">05</span>
+          <div class="project-label">
+            Match<br>Campaign
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-bg art-6"></div>
+          <span class="project-number">06</span>
+          <div class="project-label">
+            Football<br>Graphic
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-bg art-7"></div>
+          <span class="project-number">07</span>
+          <div class="project-label">
+            Player<br>Poster
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-bg art-8"></div>
+          <span class="project-number">08</span>
+          <div class="project-label">
+            Creative<br>Campaign
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================
+         FREELANCE WORK
+    ======================================== -->
+
+    <section class="section reveal">
+
+      <div class="section-header">
+        <h2>Freelance Work</h2>
+        <span>2026 / 02</span>
+      </div>
+
+      <div class="freelance-grid">
+
+        <article class="freelance-card">
+          <div class="shape"></div>
+          <h3>Urban<br>Concept</h3>
+          <p>
+            Campaign identity<br>
+            & visual exploration
+          </p>
+        </article>
+
+        <article class="freelance-card">
+          <div class="shape"></div>
+          <h3>Social<br>Campaign</h3>
+          <p>
+            Digital content<br>
+            & promotional assets
+          </p>
+        </article>
+
+        <article class="freelance-card">
+          <div class="shape"></div>
+          <h3>Grand<br>Final</h3>
+          <p>
+            sapii<br>
+            communication
+          </p>
+        </article>
+
+        <article class="freelance-card">
+          <div class="shape"></div>
+          <h3>Wolves<br>Champion</h3>
+          <p>
+            Matchday graphics<br>
+            & social media
+          </p>
+        </article>
+
+      </div>
+
+      <div class="project-grid" style="margin-top: 8px;">
+
+        <article class="project">
+          <div class="project-bg art-7"></div>
+          <span class="project-number">09</span>
+          <div class="project-label">
+            Media<br>Campaign
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-bg art-3"></div>
+          <span class="project-number">10</span>
+          <div class="project-label">
+            Cover<br>Design
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-bg art-1"></div>
+          <span class="project-number">11</span>
+          <div class="project-label">
+            Event<br>Graphic
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-bg art-6"></div>
+          <span class="project-number">12</span>
+          <div class="project-label">
+            Digital<br>Content
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================
+         EDITORIAL
+    ======================================== -->
+
+    <section class="section reveal">
+
+      <div class="section-header">
+        <h2>Editorial</h2>
+        <span>2026 / 03</span>
+      </div>
+
+      <div class="editorial">
+
+        <div class="editorial-main"></div>
+
+        <div class="editorial-side">
+
+          <article class="mini-card">
+            <strong>Future<br>Vision</strong>
+            <small>Editorial 01</small>
+          </article>
+
+          <article class="mini-card">
+            <strong>New<br>Ideas</strong>
+            <small>Editorial 02</small>
+          </article>
+
+          <article class="mini-card">
+            <strong>Creative<br>Culture</strong>
+            <small>Editorial 03</small>
+          </article>
+
+          <article class="mini-card">
+            <strong>Visual<br>Stories</strong>
+            <small>ckckck04</small>
+          </article>
+
+        </div>
+
+      </div>
+
+      <div style="
+        margin-top:15px;
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-end;
+      ">
+        <div>
+          <div style="
+            font-family:var(--display);
+            font-size:30px;
+            line-height:.8;
+            color:var(--blue);
+          ">
+            <br>
+            120 cc
+          </div>
+        </div>
+
+        <div style="
+          font-size:7px;
+          max-width:150px;
+          line-height:1.3;
+        ">
+           ta ptro ag styl
+          balapan jejer
+          moggoo hubungi
+          9877263968926
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ========================================
+         THANK YOU
+    ======================================== -->
+
+    <section class="section thank-you reveal">
+
+      <h2>
+        matur<br>
+        nuwun!
+      </h2>
+
+      <div class="contact">
+        <span>Contact Information
+          hubungi 671537987153
+        </span>
+
+        <div>
+          <a href="mailto:hello@example.com">
+            prbowo123.com
+          </a>
+          &nbsp; · &nbsp;
+
+          <a href="#">
+            Instagram
+            @almira berto
+          </a>
+          &nbsp; · &nbsp;
+
+          <a href="#">
+            salam pejuang blantek spiii
+          </a>
+          &nbsp; · &nbsp;
+
+          <a href="#">
+            https. by one epep . com
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script>
+    /* ========================================
+       LOADER
+    ======================================== */
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.querySelector(".loader").classList.add("hide");
+      }, 900);
+    });
+
+
+    /* ========================================
+       SCROLL REVEAL
+    ======================================== */
+
+    const sections = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+    sections.forEach(section => observer.observe(section));
+
+
+    /* ========================================
+       PARALLAX SIDE TYPOGRAPHY
+    ======================================== */
+
+    const leftWords = document.querySelectorAll(".side-text.left .word");
+    const rightWords = document.querySelectorAll(".side-text.right .word");
+
+    let scrollPosition = 0;
+    let ticking = false;
+
+    function updateParallax() {
+      const amount = scrollPosition * 0.08;
+
+      leftWords.forEach((word, index) => {
+        word.style.setProperty(
+          "--parallax",
+          `${amount * (index + 1)}px`
+        );
+      });
+
+      rightWords.forEach((word, index) => {
+        word.style.setProperty(
+          "--parallax",
+          `${-amount * (index + 1)}px`
+        );
+      });
+
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      scrollPosition = window.scrollY;
+
+      if (!ticking) {
+        window.requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    });
+
+
+    /* ========================================
+       CUSTOM CURSOR
+    ======================================== */
+
+    const cursor = document.querySelector(".cursor");
+
+    document.addEventListener("mousemove", e => {
+      cursor.style.left = `${e.clientX}px`;
+      cursor.style.top = `${e.clientY}px`;
+    });
+
+    const interactiveElements = document.querySelectorAll(
+      "a, .project, .freelance-card"
+    );
+
+    interactiveElements.forEach(element => {
+      element.addEventListener("mouseenter", () => {
+        cursor.classList.add("active");
+      });
+
+      element.addEventListener("mouseleave", () => {
+        cursor.classList.remove("active");
+      });
+    });
+
+
+    /* ========================================
+       PROJECT CLICK EFFECT
+    ======================================== */
+
+    document.querySelectorAll(".project").forEach(project => {
+
+      project.addEventListener("click", () => {
+
+        project.animate(
+          [
+            {
+              transform: "scale(1) rotate(0deg)"
+            },
+            {
+              transform: "scale(.95) rotate(2deg)"
+            },
+            {
+              transform: "scale(1) rotate(0deg)"
+            }
+          ],
+          {
+            duration: 350,
+            easing: "ease-out"
+          }
+        );
+
+      });
+
+    });
+
+
+    /* ========================================
+       MOUSE PARALLAX ON HERO
+    ======================================== */
+
+    const hero = document.querySelector(".hero");
+    const heroTitle = document.querySelector(".hero-title");
+
+    document.addEventListener("mousemove", e => {
+
+      if (window.innerWidth < 700) return;
+
+      const x =
+        (e.clientX / window.innerWidth - 0.5) * 8;
+
+      const y =
+        (e.clientY / window.innerHeight - 0.5) * 8;
+
+      heroTitle.style.transform =
+        `translate(${x}px, ${y}px)`;
+    });
+
+
+    /* ========================================
+       DYNAMIC YEAR
+    ======================================== */
+
+    const yearElements =
+      document.querySelectorAll(".current-year");
+
+    yearElements.forEach(element => {
+      element.textContent = new Date().getFullYear();
+    });
+  </script>
+
+</body>
+</html>
